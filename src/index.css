@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  @keyframes loading-horiz {
+    from {
+      transform: translateX(-100%) scaleX(0.6);
+    }
+    to {
+      transform: translateX(100%) scaleX(0.3);
+    }
+  }
+  --animate-loading-horiz: loading-horiz 1.3s ease-in-out infinite;
+}
+
+body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+#frame {
+  app-region: drag;
+}
+#frame button {
+  app-region: no-drag;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    filter: blur(2px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.01);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes softGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 rgba(96, 165, 250, 0);
+  }
+  50% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(96, 165, 250, 0.18);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-popIn {
+  animation: popIn 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.animate-softGlow {
+  animation: softGlow 2.6s ease-in-out infinite;
+}

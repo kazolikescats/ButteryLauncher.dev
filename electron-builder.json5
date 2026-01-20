@@ -1,0 +1,56 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.butter.launcher",
+  "icon": "src/assets/icon.png",
+  "asar": true,
+  "productName": "Butter Launcher",
+  "copyright": "Copyright © 2026 Butter Labs",
+  "directories": {
+    "output": "release/${version}"
+  },
+  "files": [
+    "dist",
+    "dist-electron"
+  ],
+  "mac": {
+    "target": [
+      "dmg"
+    ],
+    "artifactName": "${name}-installer.${ext}"
+  },
+  "win": {
+    "icon": "src/assets/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "${name}-setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": true,
+    "allowElevation": true
+  },
+  "linux": {
+    "icon": "src/assets/icon.png",
+    "target": [
+      "AppImage",
+      "deb",
+      "flatpak",
+      "tar.gz"
+    ],
+    "artifactName": "${name}.${ext}",
+    "category": "Game"
+  },
+  "flatpak": {
+    "runtimeVersion": "23.08",
+    "baseVersion": "23.08"
+  }
+}
